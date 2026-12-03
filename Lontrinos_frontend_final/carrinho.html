@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Carrinho - Lontrinos</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .carrinho-body {
+            background: #f5edd3;
+            color: #4a0f12;
+        }
+
+        .carrinho-pagina {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 50px 24px 70px;
+        }
+
+        .carrinho-topo {
+            margin-bottom: 32px;
+        }
+
+        .carrinho-topo span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #9b8066;
+            font-weight: 700;
+        }
+
+        .carrinho-topo h1 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin: 12px 0;
+        }
+
+        .carrinho-topo p {
+            color: #78695e;
+            font-size: 15px;
+        }
+
+        .voltar-loja {
+            display: inline-block;
+            color: #4a0f12;
+            font-size: 13px;
+            margin-bottom: 24px;
+            text-decoration: none;
+        }
+
+        .carrinho-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 340px;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .sacola,
+        .resumo-pedido,
+        .favoritos-section {
+            background: #fffdf8;
+            border: 1px solid #e4d8c3;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 4px 16px #4a0f1208;
+        }
+
+        .sacola h2,
+        .resumo-pedido h2,
+        .favoritos-section h2 {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            margin: 0 0 22px;
+        }
+
+        .item-carrinho {
+            display: grid;
+            grid-template-columns: 120px minmax(0, 1fr) auto;
+            gap: 20px;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee4d5;
+        }
+
+        .item-carrinho:last-child {
+            border-bottom: 0;
+        }
+
+        .item-carrinho img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #f3ece2;
+        }
+
+        .item-detalhes h3 {
+            font-family: Georgia, serif;
+            font-size: 19px;
+            margin: 0 0 8px;
+        }
+
+        .item-detalhes p {
+            font-size: 14px;
+            color: #78695e;
+            margin: 0 0 12px;
+        }
+
+        .quantidade {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #e4d8c3;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .quantidade button {
+            width: 32px;
+            height: 32px;
+            background: #f5edd3;
+            border: 0;
+            color: #4a0f12;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .quantidade span {
+            min-width: 34px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .item-valores {
+            text-align: right;
+        }
+
+        .item-valores strong {
+            font-family: Georgia, serif;
+            font-size: 20px;
+        }
+
+        .remover-item {
+            display: block;
+            margin: 15px 0 0 auto;
+            border: 0;
+            background: transparent;
+            color: #94766c;
+            font-size: 12px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .resumo-pedido {
+            position: sticky;
+            top: 24px;
+        }
+
+        .resumo-linha {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+
+        .resumo-total {
+            border-top: 1px solid #e4d8c3;
+            padding-top: 20px;
+            margin-top: 22px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .carrinho-botao {
+            display: block;
+            width: 100%;
+            padding: 14px 18px;
+            border: 0;
+            border-radius: 9px;
+            background: #4a0f12;
+            color: #f4dfa8;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .carrinho-botao:hover {
+            background: #70272b;
+        }
+
+        .carrinho-botao:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .botao-claro {
+            background: #f5edd3;
+            color: #4a0f12;
+            border: 1px solid #e4d8c3;
+        }
+
+        .botao-claro:hover {
+            background: #ecdfbb;
+        }
+
+        .continuar-comprando {
+            margin-top: 10px;
+        }
+
+        .resumo-aviso {
+            text-align: center;
+            font-size: 11px;
+            color: #9b8066;
+            margin: 16px 0 0;
+        }
+
+        .favoritos-section {
+            margin-top: 30px;
+        }
+
+        .favoritos-section > p {
+            font-size: 14px;
+            color: #78695e;
+            margin: -10px 0 24px;
+        }
+
+        .favoritos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .favorito-card {
+            position: relative;
+            border: 1px solid #e4d8c3;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .favorito-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: #f3ece2;
+        }
+
+        .favorito-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .favorito-info h3 {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .favorito-info strong {
+            margin-top: auto;
+        }
+
+        .remover-favorito {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            background: #fffdf8;
+            border: 1px solid #e4d8c3;
+            border-radius: 50%;
+            color: #4a0f12;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .estado-vazio {
+            padding: 35px 15px;
+            text-align: center;
+            color: #9b8066;
+            grid-column: 1 / -1;
+        }
+
+        .estado-vazio span {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .checkout-modal {
+            width: min(480px, calc(100% - 32px));
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            border: 1px solid #e4d8c3;
+            border-radius: 18px;
+            background: #fffdf8;
+            color: #4a0f12;
+            margin: auto;
+        }
+
+        .checkout-modal::backdrop {
+            background: #28100dc0;
+            backdrop-filter: blur(3px);
+        }
+
+        .checkout-modal h2 {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            margin: 10px 0;
+        }
+
+        .checkout-modal p {
+            color: #78695e;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .checkout-modal h3 {
+            font-size: 15px;
+            margin: 24px 0 12px;
+        }
+
+        .fechar-checkout {
+            float: right;
+            border: 0;
+            background: transparent;
+            color: #4a0f12;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .checkout-total {
+            background: #f5edd3;
+            padding: 18px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            margin: 22px 0;
+        }
+
+        .pagamento-opcao {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e4d8c3;
+            padding: 16px;
+            border-radius: 9px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .pagamento-opcao:has(input:checked) {
+            border-color: #4a0f12;
+            background: #f5edd3;
+        }
+
+        .pagamento-opcao input {
+            accent-color: #4a0f12;
+        }
+
+        .pagamento-opcao strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .pagamento-opcao small {
+            color: #9b8066;
+            font-size: 12px;
+        }
+
+        .checkout-aviso {
+            font-size: 12px !important;
+            margin: 16px 0;
+        }
+
+        .pedido-confirmado {
+            text-align: center;
+        }
+
+        .pedido-confirmado img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin: 10px auto;
+        }
+
+        .pedido-numero {
+            background: #f5edd3;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 22px 0;
+        }
+
+        .pedido-numero span {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .pedido-numero strong {
+            font-size: 21px;
+        }
+
+        @media (max-width: 900px) {
+            .carrinho-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .resumo-pedido {
+                position: static;
+            }
+
+            .favoritos-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .carrinho-pagina {
+                padding: 28px 16px;
+            }
+
+            .carrinho-topo h1 {
+                font-size: 30px;
+            }
+
+            .sacola,
+            .resumo-pedido,
+            .favoritos-section {
+                padding: 18px;
+            }
+
+            .item-carrinho {
+                grid-template-columns: 85px minmax(0, 1fr);
+                gap: 14px;
+            }
+
+            .item-carrinho img {
+                width: 85px;
+                height: 85px;
+            }
+
+            .item-valores {
+                grid-column: 2;
+                text-align: left;
+            }
+
+            .remover-item {
+                margin-left: 0;
+            }
+
+            .favoritos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="carrinho-body">
+
+<header class="site-header">
+
+    <a class="logo-area" href="index.html">
+        <img src="assets/logoLontrino.png" alt="Logo Lontrinos">
+        <span>
+            LONTRINOS
+            <small>CLUBE DO LIVRO</small>
+        </span>
+    </a>
+
+    <nav class="menu-navegacao">
+        <a href="index.html">HOME</a>
+        <a href="sobre.html">SOBRE NÓS</a>
+        <a href="livros.html">LIVROS</a>
+        <a href="resenhas.html">RESENHAS</a>
+        <a href="clube.html">CLUBE</a>
+        <a href="chat.html">CHAT</a>
+        <a href="loja.html" class="ativo">LOJA</a>
+        <a href="planos.html">PLANOS</a>
+        <a href="perfil.html">PERFIL</a>
+    </nav>
+
+    <div class="header-itens">
+
+        <a class="header-icon" href="loja.html" aria-label="Pesquisar">
+            <img src="assets/icon-busca.svg" alt="Pesquisar">
+        </a>
+
+        <a class="header-icon" href="carrinho.html" aria-label="Carrinho">
+            <img src="assets/icon-carrinho.svg" alt="Carrinho">
+        </a>
+
+        <a class="header-icon" href="perfil.html" aria-label="Perfil">
+            <img class="perfil" src="assets/user.jpg" alt="Perfil">
+        </a>
+
+    </div>
+
+</header>
+
+<main class="carrinho-pagina">
+
+    <a class="voltar-loja" href="loja.html">
+        ← Voltar para a loja
+    </a>
+
+    <div class="carrinho-topo">
+        <span>SEU CANTINHO LITERÁRIO</span>
+        <h1>Minha sacola</h1>
+        <p>Pequenos encantos para acompanhar suas próximas leituras.</p>
+    </div>
+
+    <div class="carrinho-layout">
+
+        <section class="sacola">
+            <h2>Meus produtos</h2>
+            <div id="listaCarrinho"></div>
+        </section>
+
+        <aside class="resumo-pedido">
+
+            <h2>Resumo do pedido</h2>
+
+            <div class="resumo-linha">
+                <span>Produtos</span>
+                <strong id="quantidadeTotal">0</strong>
+            </div>
+
+            <div class="resumo-linha">
+                <span>Subtotal</span>
+                <strong id="subtotal">R$ 0,00</strong>
+            </div>
+
+            <div class="resumo-linha">
+                <span>Frete</span>
+                <strong id="frete">R$ 0,00</strong>
+            </div>
+
+            <div class="resumo-linha resumo-total">
+                <span>Total</span>
+                <strong id="totalPedido">R$ 0,00</strong>
+            </div>
+
+            <button class="carrinho-botao" id="btnFinalizar">
+                Finalizar compra
+            </button>
+
+            <a class="carrinho-botao botao-claro continuar-comprando"
+               href="loja.html">
+                Continuar comprando
+            </a>
+
+            <p class="resumo-aviso">
+                Feito para quem ama boas histórias ♡
+            </p>
+
+        </aside>
+
+    </div>
+
+    <section class="favoritos-section">
+
+        <h2>Meus favoritos ♡</h2>
+        <p>Seus pequenos desejos literários, guardados em um só lugar.</p>
+
+        <div class="favoritos-grid" id="listaFavoritos"></div>
+
+    </section>
+
+</main>
+
+<dialog class="checkout-modal" id="modalCheckout">
+
+    <button class="fechar-checkout" id="btnFecharCheckout"
+            aria-label="Fechar">
+        ×
+    </button>
+
+    <h2>Finalizar pedido</h2>
+
+    <p>Falta pouco para seus novos companheiros de leitura!</p>
+
+    <div class="checkout-total">
+        <span>Total do pedido</span>
+        <strong id="totalCheckout">R$ 0,00</strong>
+    </div>
+
+    <form id="formPagamento">
+
+        <h3>Forma de pagamento</h3>
+
+        <label class="pagamento-opcao">
+            <input type="radio" name="pagamento" value="Pix" checked>
+            <div>
+                <strong>Pix</strong>
+                <small>Pagamento à vista</small>
+            </div>
+        </label>
+
+        <label class="pagamento-opcao">
+            <input type="radio" name="pagamento" value="Cartão de crédito">
+            <div>
+                <strong>Cartão de crédito</strong>
+                <small>Pagamento com cartão</small>
+            </div>
+        </label>
+
+        <label class="pagamento-opcao">
+            <input type="radio" name="pagamento" value="Boleto bancário">
+            <div>
+                <strong>Boleto bancário</strong>
+                <small>Pagamento à vista</small>
+            </div>
+        </label>
+
+        <p class="checkout-aviso">
+            Ambiente de demonstração. Nenhuma cobrança será realizada.
+        </p>
+
+        <button class="carrinho-botao" id="btnConfirmar" type="submit">
+            Confirmar pedido
+        </button>
+
+    </form>
+
+</dialog>
+
+<dialog class="checkout-modal" id="modalConfirmacao">
+
+    <div class="pedido-confirmado">
+
+        <img src="assets/logoLontrino.png" alt="Lontrinos">
+
+        <h2>Pedido registrado! ♡</h2>
+
+        <p>
+            Obrigada por escolher o Lontrinos!
+            Que suas próximas leituras sejam ainda mais especiais.
+        </p>
+
+        <div class="pedido-numero">
+            <span>NÚMERO DO PEDIDO</span>
+            <strong id="numeroPedido"></strong>
+        </div>
+
+        <div class="resumo-linha">
+            <span>Forma de pagamento</span>
+            <strong id="pagamentoConfirmado"></strong>
+        </div>
+
+        <div class="resumo-linha">
+            <span>Total do pedido</span>
+            <strong id="valorConfirmado"></strong>
+        </div>
+
+        <p>
+            Você pode acompanhar suas compras na seção
+            Minhas compras do seu perfil.
+        </p>
+
+        <p class="checkout-aviso">
+            Pedido demonstrativo, sem pagamento ou envio real.
+        </p>
+
+        <a href="perfil.html#perfil-compras" class="carrinho-botao">
+            Ver minhas compras
+        </a>
+
+        <a href="loja.html"
+           class="carrinho-botao botao-claro continuar-comprando">
+            Continuar comprando
+        </a>
+
+    </div>
+
+</dialog>
+
+<script>
+    function lerLista(chave) {
+        try {
+            const lista = JSON.parse(localStorage.getItem(chave) || "[]");
+            return Array.isArray(lista) ? lista : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function obterUsuario() {
+        try {
+            return JSON.parse(
+                localStorage.getItem("usuarioLogado") || "null"
+            );
+        } catch {
+            return null;
+        }
+    }
+
+    let carrinho = lerLista("lontrinosCarrinho");
+    let favoritos = lerLista("lontrinosFavoritos");
+
+    const formatarPreco = valor => Number(valor).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+
+    function valorNumerico(valor) {
+        if (typeof valor === "number") return valor;
+
+        let texto = String(valor || "0").replace(/[^\d,.]/g, "");
+
+        if (texto.includes(",")) {
+            texto = texto.replace(/\./g, "").replace(",", ".");
+        }
+
+        return Number(texto) || 0;
+    }
+
+    function escapar(texto) {
+        return String(texto ?? "").replace(/[&<>"']/g, caractere => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[caractere]));
+    }
+
+    function quantidadeItem(item) {
+        return Math.max(1, Math.floor(Number(item.quantidade) || 1));
+    }
+
+    function salvar() {
+        localStorage.setItem("lontrinosCarrinho", JSON.stringify(carrinho));
+        localStorage.setItem("lontrinosFavoritos", JSON.stringify(favoritos));
+    }
+
+    function calcularPedido() {
+        const subtotal = carrinho.reduce((total, item) => {
+            return total + valorNumerico(item.preco) * quantidadeItem(item);
+        }, 0);
+
+        const quantidade = carrinho.reduce((total, item) => {
+            return total + quantidadeItem(item);
+        }, 0);
+
+        const frete = subtotal === 0 || subtotal >= 150 ? 0 : 14.90;
+
+        return {
+            subtotal,
+            quantidade,
+            frete,
+            total: subtotal + frete
+        };
+    }
+
+    function atualizarResumo() {
+        const pedido = calcularPedido();
+
+        document.getElementById("quantidadeTotal").textContent =
+            pedido.quantidade;
+
+        document.getElementById("subtotal").textContent =
+            formatarPreco(pedido.subtotal);
+
+        document.getElementById("frete").textContent =
+            pedido.frete === 0 && pedido.subtotal > 0
+                ? "Grátis"
+                : formatarPreco(pedido.frete);
+
+        document.getElementById("totalPedido").textContent =
+            formatarPreco(pedido.total);
+
+        document.getElementById("totalCheckout").textContent =
+            formatarPreco(pedido.total);
+
+        document.getElementById("btnFinalizar").disabled =
+            carrinho.length === 0;
+    }
+
+    function renderizarCarrinho() {
+        const lista = document.getElementById("listaCarrinho");
+
+        if (!carrinho.length) {
+            lista.innerHTML = `
+                <div class="estado-vazio">
+                    <span>🛍</span>
+                    Sua sacola está esperando por novas histórias.
+                </div>
+            `;
+
+            atualizarResumo();
+            return;
+        }
+
+        lista.innerHTML = carrinho.map((item, indice) => `
+            <article class="item-carrinho">
+
+                <img src="${escapar(item.imagem || "assets/logoLontrino.png")}"
+                     alt="${escapar(item.nome)}">
+
+                <div class="item-detalhes">
+
+                    <h3>${escapar(item.nome)}</h3>
+
+                    <p>${formatarPreco(valorNumerico(item.preco))} por unidade</p>
+
+                    <div class="quantidade">
+
+                        <button type="button"
+                                aria-label="Diminuir quantidade"
+                                onclick="alterarQuantidade(${indice}, -1)">
+                            −
+                        </button>
+
+                        <span>${quantidadeItem(item)}</span>
+
+                        <button type="button"
+                                aria-label="Aumentar quantidade"
+                                onclick="alterarQuantidade(${indice}, 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="item-valores">
+
+                    <strong>
+                        ${formatarPreco(valorNumerico(item.preco) * quantidadeItem(item))}
+                    </strong>
+
+                    <button class="remover-item"
+                            onclick="removerCarrinho(${indice})">
+                        Remover
+                    </button>
+
+                </div>
+
+            </article>
+        `).join("");
+
+        atualizarResumo();
+    }
+
+    function alterarQuantidade(indice, valor) {
+        const item = carrinho[indice];
+
+        if (!item) return;
+
+        item.quantidade = Math.max(1, quantidadeItem(item) + valor);
+
+        salvar();
+        renderizarCarrinho();
+    }
+
+    function removerCarrinho(indice) {
+        carrinho.splice(indice, 1);
+
+        salvar();
+        renderizarCarrinho();
+    }
+
+    function renderizarFavoritos() {
+        const lista = document.getElementById("listaFavoritos");
+
+        if (!favoritos.length) {
+            lista.innerHTML = `
+                <div class="estado-vazio">
+                    <span>♡</span>
+                    Você ainda não possui produtos favoritos.
+                </div>
+            `;
+
+            return;
+        }
+
+        lista.innerHTML = favoritos.map((item, indice) => `
+            <article class="favorito-card">
+
+                <button class="remover-favorito"
+                        aria-label="Remover dos favoritos"
+                        onclick="removerFavorito(${indice})">
+                    ♥
+                </button>
+
+                <img src="${escapar(item.imagem || "assets/logoLontrino.png")}"
+                     alt="${escapar(item.nome)}">
+
+                <div class="favorito-info">
+
+                    <h3>${escapar(item.nome)}</h3>
+
+                    <strong>
+                        ${formatarPreco(valorNumerico(item.preco))}
+                    </strong>
+
+                    <button class="carrinho-botao"
+                            onclick="adicionarFavorito(${indice})">
+                        Adicionar à sacola
+                    </button>
+
+                </div>
+
+            </article>
+        `).join("");
+    }
+
+    function removerFavorito(indice) {
+        favoritos.splice(indice, 1);
+
+        salvar();
+        renderizarFavoritos();
+    }
+
+    function adicionarFavorito(indice) {
+        const produto = favoritos[indice];
+
+        if (!produto) return;
+
+        const existente = carrinho.find(item =>
+            (item.id != null && produto.id != null &&
+                String(item.id) === String(produto.id)) ||
+            item.nome === produto.nome
+        );
+
+        if (existente) {
+            existente.quantidade = quantidadeItem(existente) + 1;
+        } else {
+            carrinho.push({
+                ...produto,
+                quantidade: 1,
+                tipo: "Carrinho"
+            });
+        }
+
+        salvar();
+        renderizarCarrinho();
+    }
+
+    const modalCheckout = document.getElementById("modalCheckout");
+    const modalConfirmacao = document.getElementById("modalConfirmacao");
+
+    document.getElementById("btnFinalizar").addEventListener("click", () => {
+
+        if (!carrinho.length) return;
+
+        const usuario = obterUsuario();
+
+        if (!usuario?.id) {
+            alert("Faça login para finalizar sua compra.");
+            location.href = "login.html";
+            return;
+        }
+
+        atualizarResumo();
+        modalCheckout.showModal();
+    });
+
+    document.getElementById("btnFecharCheckout").addEventListener("click", () => {
+        modalCheckout.close();
+    });
+
+    document.getElementById("formPagamento").addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        if (!carrinho.length) return;
+
+        const usuario = obterUsuario();
+
+        if (!usuario?.id) {
+            alert("Faça login para finalizar sua compra.");
+            location.href = "login.html";
+            return;
+        }
+
+        const pagamento = document.querySelector(
+            'input[name="pagamento"]:checked'
+        ).value;
+
+        const pedido = calcularPedido();
+
+        const numero = "LON-" + Date.now().toString().slice(-8);
+
+        const pedidos = lerLista("lontrinosPedidos");
+
+        pedidos.push({
+            usuarioId: usuario.id,
+            numero,
+            produtos: carrinho.map(item => ({
+                ...item,
+                quantidade: quantidadeItem(item)
+            })),
+            subtotal: pedido.subtotal,
+            frete: pedido.frete,
+            total: pedido.total,
+            pagamento,
+            status: "DEMONSTRACAO",
+            data: new Date().toISOString()
+        });
+
+        try {
+            localStorage.setItem(
+                "lontrinosPedidos",
+                JSON.stringify(pedidos)
+            );
+        } catch {
+            alert("Não foi possível registrar seu pedido.");
+            return;
+        }
+
+        document.getElementById("numeroPedido").textContent =
+            numero;
+
+        document.getElementById("pagamentoConfirmado").textContent =
+            pagamento;
+
+        document.getElementById("valorConfirmado").textContent =
+            formatarPreco(pedido.total);
+
+        carrinho = [];
+
+        salvar();
+        renderizarCarrinho();
+
+        modalCheckout.close();
+        modalConfirmacao.showModal();
+    });
+
+    renderizarCarrinho();
+    renderizarFavoritos();
+</script>
+
+</body>
+</html>

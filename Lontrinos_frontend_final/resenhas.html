@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resenhas - Lontrinos Clube do Livro</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="resenhas.css">
+    <script src="script.js" defer></script>
+    <script src="resenhas.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a class="logo-area" href="index.html">
+            <img src="assets/logoLontrino.png" alt="Logo Lontrinos">
+            <span>
+                LONTRINOS
+                <small>CLUBE DO LIVRO</small>
+            </span>
+        </a>
+
+        <nav class="menu-navegacao">
+            <a href="index.html" data-page="index.html">HOME</a>
+            <a href="sobre.html" data-page="sobre.html">SOBRE NÓS</a>
+            <a href="livros.html" data-page="livros.html">LIVROS</a>
+            <a href="resenhas.html" data-page="resenhas.html" class="ativo">RESENHAS</a>
+            <a href="clube.html" data-page="clube.html">CLUBE</a>
+            <a href="chat.html" data-page="chat.html">CHAT</a>
+            <a href="loja.html" data-page="loja.html">LOJA</a>
+            <a href="planos.html" data-page="planos.html">PLANOS</a>
+            <a href="perfil.html" data-page="perfil.html">PERFIL</a>
+        </nav>
+
+        <div class="header-itens">
+
+            <button class="header-icon" id="btnBusca" type="button" aria-label="Pesquisar" title="Pesquisar">
+                <img src="assets/icon-busca.svg" alt="PESQUISAR">
+            </button>
+
+            <a class="header-icon" href="carrinho.html" aria-label="Carrinho" title="Carrinho">
+                <img src="assets/icon-carrinho.svg" alt="CARRINHO">
+            </a>
+
+            <a class="header-icon" href="perfil.html" aria-label="Perfil" title="Perfil">
+                <img class="perfil" src="assets/user.jpg" alt="PERFIL">
+            </a>
+
+        </div>
+
+    </header>
+
+    <main class="resenhas-main">
+
+        <div class="container">
+
+            <div class="resenhas-header-section">
+
+                <h1>Resenhas</h1>
+
+                <p>
+                    Descubra novas histórias através das opiniões de outros
+                    leitores e compartilhe suas próprias experiências literárias.
+                </p>
+
+                <button class="btn-abrir-modal" id="btnAbrirModal" type="button">
+                    Escrever Resenha
+                </button>
+
+            </div>
+
+            <div class="resenhas-filtros">
+
+                <div class="resenhas-busca">
+
+                    <img src="assets/icon-busca.svg" alt="" width="18" height="18">
+
+                    <input
+                        type="search"
+                        id="buscaResenhas"
+                        placeholder="Pesquisar resenhas..."
+                        aria-label="Pesquisar resenhas"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <select id="filtroResenhas" aria-label="Ordenar resenhas">
+
+                    <option value="recentes">
+                        Mais recentes
+                    </option>
+
+                    <option value="maior-nota">
+                        Maiores avaliações
+                    </option>
+
+                    <option value="menor-nota">
+                        Menores avaliações
+                    </option>
+
+                </select>
+
+            </div>
+
+            <h2 class="titulo-resenhas-exemplos">Suas Resenhas</h2>
+            <div class="grid-resenhas" id="gridResenhas">
+
+                <p class="estado-carregamento">
+                    Carregando resenhas...
+                </p>
+
+            </div>
+
+            <section id="secaoResenhasExemplos">
+
+                <h2 class="titulo-resenhas-exemplos">
+                    Resenhas da Comunidade
+                </h2>
+
+                <p class="descricao-resenhas-exemplos">
+                    Confira as opiniões de outros leitores, incluindo resenhas ilustrativas.
+                </p>
+
+                <div class="grid-resenhas" id="gridResenhasExemplos"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <dialog class="modal-resenha" id="modalResenha" aria-labelledby="tituloModalResenha">
+
+        <button class="btn-fechar-modal" id="btnFecharModal" type="button" aria-label="Fechar">
+            &times;
+        </button>
+
+        <h2 id="tituloModalResenha">
+            Escrever Nova Resenha
+        </h2>
+
+        <p class="modal-resenha-descricao">
+            Cada leitura é uma experiência única. Compartilhe a sua!
+        </p>
+
+        <form id="formResenha">
+
+            <div class="form-group">
+
+                <label for="buscarLivroResenha">
+                    Qual livro você leu?
+                </label>
+
+                <div class="campo-busca-livro">
+
+                    <input
+                        type="search"
+                        id="buscarLivroResenha"
+                        placeholder="Pesquise pelo título ou autor..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <div
+                    class="resultados-livros-resenha"
+                    id="resultadosLivrosResenha"
+                    aria-live="polite"
+                ></div>
+
+                <div class="livro-selecionado-resenha" id="livroSelecionadoResenha" hidden>
+
+                    <img id="capaLivroResenha" alt="Capa do livro selecionado">
+
+                    <div class="livro-selecionado-info">
+
+                        <h3 id="nomeLivroResenha"></h3>
+
+                        <p id="autorLivroResenha"></p>
+
+                        <span id="anoLivroResenha"></span>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="removerLivroResenha"
+                        aria-label="Remover livro selecionado"
+                        title="Escolher outro livro"
+                    >
+                        &times;
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Qual a sua avaliação?
+                </label>
+
+                <div class="avaliacao-estrelas" id="avaliacaoEstrelas" role="group" aria-label="Avaliação do livro">
+
+                    <button type="button" data-nota="1" aria-label="1 estrela" aria-pressed="false">
+                        ☆
+                    </button>
+
+                    <button type="button" data-nota="2" aria-label="2 estrelas" aria-pressed="false">
+                        ☆
+                    </button>
+
+                    <button type="button" data-nota="3" aria-label="3 estrelas" aria-pressed="false">
+                        ☆
+                    </button>
+
+                    <button type="button" data-nota="4" aria-label="4 estrelas" aria-pressed="false">
+                        ☆
+                    </button>
+
+                    <button type="button" data-nota="5" aria-label="5 estrelas" aria-pressed="false">
+                        ☆
+                    </button>
+
+                </div>
+
+                <input type="hidden" id="notaLivro" value="0">
+
+                <p class="descricao-avaliacao" id="descricaoAvaliacao">
+                    Selecione uma avaliação
+                </p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="tituloResenha">
+                    Título da resenha
+                </label>
+
+                <input
+                    type="text"
+                    id="tituloResenha"
+                    placeholder="Ex: Uma história impossível de esquecer"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="corpoResenha">
+                    Sua resenha
+                </label>
+
+                <textarea
+                    id="corpoResenha"
+                    rows="6"
+                    maxlength="3000"
+                    placeholder="O que você achou da história, dos personagens e da escrita? Compartilhe sua opinião..."
+                    required
+                ></textarea>
+
+                <span class="contador-resenha" id="contadorResenha">
+                    0/3000
+                </span>
+
+            </div>
+
+            <div class="opcao-spoiler">
+
+                <label for="spoilerResenha">
+
+                    <input type="checkbox" id="spoilerResenha">
+
+                    Minha resenha contém spoilers
+
+                </label>
+
+                <p>
+                    Avise outros leitores caso sua resenha revele acontecimentos importantes da história.
+                </p>
+
+            </div>
+
+            <p id="mensagemResenha" class="mensagem-resenha" role="status"></p>
+
+            <div class="acoes-form-resenha">
+
+                <button type="button" class="btn-cancelar-resenha" id="btnCancelarResenha">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-enviar-resenha" id="btnPublicarResenha">
+                    Publicar Resenha
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <dialog class="modal-excluir-resenha" id="modalExcluirResenha">
+        <div class="modal-excluir-content">
+            <h2>Excluir resenha</h2>
+            <p>Tem certeza de que deseja excluir sua resenha? Essa ação não poderá ser desfeita.</p>
+            <div class="acoes-excluir-resenha">
+                <button type="button" class="btn-cancelar-exclusao" id="btnCancelarExclusao">Cancelar</button>
+                <button type="button" class="btn-confirmar-exclusao" id="btnConfirmarExclusao">Excluir</button>
+            </div>
+        </div>
+    </dialog>
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <div class="logo-area">
+
+                        <img src="assets/logoLontrino.png" alt="Logo Lontrinos">
+
+                        <span>LONTRINOS</span>
+
+                    </div>
+
+                    <p>
+                        Um clube para quem acredita que cada livro é uma vida que ainda não vivemos.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h4>NAVEGAÇÃO</h4>
+
+                    <a href="index.html">Home</a>
+                    <a href="chat.html">Chat</a>
+                    <a href="loja.html">Loja</a>
+                    <a href="clube.html">Clube</a>
+                    <a href="planos.html">Planos</a>
+                    <a href="resenhas.html" class="ativo">Resenhas</a>
+                    <a href="sobre.html">Sobre Nós</a>
+                    <a href="perfil.html">Perfil</a>
+
+                </div>
+
+                <div>
+
+                    <h4>CLUBE</h4>
+
+                    <a href="sobre.html">Como funciona</a>
+                    <a href="planos.html">Planos e preços</a>
+                    <a href="clube.html">Leitura do mês</a>
+
+                </div>
+
+                <div>
+
+                    <h4>NEWSLETTER</h4>
+
+                    <p>
+                        Recomendações literárias toda semana, direto no seu e-mail.
+                    </p>
+
+                    <div class="newsletter-input-area">
+
+                        <input type="email" placeholder="seu@email.com">
+
+                        <button class="btn-enviar-seta" type="button">
+                            ➔
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="copyright">
+
+                <span>
+                    © 2026 Lontrinos - Clube do Livro. Todos os direitos reservados.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

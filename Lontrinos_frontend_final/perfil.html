@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clube do Livro - Meu Perfil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="perfil.css">
+
+    <style>
+        #perfil-compras {
+            display: grid;
+            gap: 20px;
+            margin: 24px 0;
+        }
+
+        .perfil-pedido {
+            background: #fffdf8;
+            border: 1px solid #e8d9c2;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .perfil-pedido-topo,
+        .perfil-pedido-rodape {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 20px;
+            background: #f8eddb;
+        }
+
+        .perfil-pedido-topo span,
+        .perfil-pedido-rodape span {
+            display: block;
+            color: #83685c;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .perfil-pedido-topo strong {
+            color: #651c24;
+            font-size: 14px;
+        }
+
+        .perfil-pedido-status {
+            background: #f0dfb6;
+            color: #651c24;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .perfil-pedido-produtos {
+            padding: 0 20px;
+        }
+
+        .perfil-compra-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 0;
+            border-bottom: 1px solid #eee4d5;
+        }
+
+        .perfil-compra-item:last-child {
+            border-bottom: none;
+        }
+
+        .perfil-compra-item img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            background: #f3ece2;
+            border-radius: 9px;
+            flex-shrink: 0;
+        }
+
+        .perfil-compra-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .perfil-compra-info h3 {
+            font-family: Georgia, serif;
+            font-size: 19px;
+            color: #651c24;
+            margin: 0 0 8px;
+        }
+
+        .perfil-compra-info p {
+            font-size: 13px;
+            color: #83685c;
+            margin: 5px 0;
+        }
+
+        .perfil-compra-preco {
+            color: #4a0f12;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .perfil-pedido-total {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            color: #4a0f12;
+        }
+
+        .perfil-compras-vazio {
+            padding: 35px 20px;
+            background: #f8eddb;
+            border: 1px dashed #d8c5a7;
+            border-radius: 12px;
+            text-align: center;
+            color: #83685c;
+        }
+
+        .perfil-compras-vazio span {
+            display: block;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .perfil-compras-vazio p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .perfil-pedido-detalhes {
+            padding: 15px 20px;
+            color: #651c24;
+            border-top: 1px solid #e8d9c2;
+            font-size: 13px;
+        }
+
+        .perfil-pedido-detalhes summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .perfil-pedido-detalhes p {
+            margin-top: 12px;
+            color: #83685c;
+        }
+
+        @media (max-width: 550px) {
+            .perfil-compra-item {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .perfil-compra-item img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .perfil-compra-info h3 {
+                font-size: 16px;
+            }
+
+            .perfil-compra-preco {
+                width: 100%;
+                text-align: right;
+            }
+        }
+    </style>
+</head>
+
+<body class="clube-body">
+
+    <header class="site-header">
+
+        <a class="logo-area" href="index.html">
+            <img src="assets/logoLontrino.png" alt="Logo Lontrinos">
+            <span>
+                LONTRINOS
+                <small>CLUBE DO LIVRO</small>
+            </span>
+        </a>
+
+        <nav class="menu-navegacao">
+            <a href="index.html" data-page="index.html">HOME</a>
+            <a href="sobre.html" data-page="sobre.html">SOBRE NÓS</a>
+            <a href="livros.html" data-page="livros.html">LIVROS</a>
+            <a href="resenhas.html" data-page="resenhas.html">RESENHAS</a>
+            <a href="clube.html" data-page="clube.html">CLUBE</a>
+            <a href="chat.html" data-page="chat.html">CHAT</a>
+            <a href="loja.html" data-page="loja.html">LOJA</a>
+            <a href="planos.html" data-page="planos.html">PLANOS</a>
+            <a href="perfil.html" data-page="perfil.html" class="ativo">PERFIL</a>
+        </nav>
+
+        <div class="header-itens">
+
+            <button class="header-icon" id="btnBusca" type="button" aria-label="Pesquisar" title="Pesquisar">
+                <img src="assets/icon-busca.svg" alt="PESQUISAR">
+            </button>
+
+            <a class="header-icon" href="carrinho.html" aria-label="Carrinho" title="Carrinho">
+                <img src="assets/icon-carrinho.svg" alt="CARRINHO">
+            </a>
+
+            <a class="header-icon" href="perfil.html" aria-label="Perfil" title="Perfil">
+                <img class="perfil" src="assets/user.jpg" alt="PERFIL">
+            </a>
+
+            <button type="button" class="btn-sair" id="btnSair">
+                SAIR DA CONTA
+            </button>
+
+        </div>
+
+    </header>
+
+    <main class="perfil-pagina">
+
+        <div class="perfil-topo">
+            <span>MINHA CONTA</span>
+            <h1>Seu cantinho no Lontrinos</h1>
+            <p>Personalize seu perfil e escolha como aparecer nas conversas do clube.</p>
+        </div>
+
+        <section class="perfil-cartao" aria-label="Resumo do perfil">
+
+            <div class="perfil-capa"></div>
+
+            <div class="perfil-resumo">
+
+                <img id="perfil-avatar" src="assets/user.jpg" alt="Foto de perfil">
+
+                <div class="perfil-identidade">
+                    <h2 id="perfil-nome">Leitor</h2>
+                    <p id="perfil-usuario">@seuusuario</p>
+                    <span id="perfil-assinante" class="perfil-selo">
+                        Membro do clube
+                    </span>
+                </div>
+
+                <button type="button" id="btnEditarPerfil" class="perfil-botao">
+                    Editar perfil
+                </button>
+
+            </div>
+
+            <div class="perfil-detalhes">
+                <span>E-MAIL</span>
+                <p id="perfil-email">—</p>
+            </div>
+
+            <div class="perfil-vitrine">
+
+                <div class="perfil-vitrine-item">
+                    <span>📚 LIVROS FAVORITOS</span>
+                    <strong id="perfil-livro-favorito">
+                        Ainda não escolhido
+                    </strong>
+                </div>
+
+                <div class="perfil-vitrine-item">
+                    <span>📖 LENDO ATUALMENTE</span>
+                    <strong id="perfil-lendo">
+                        Ainda não informado
+                    </strong>
+                </div>
+
+                <div class="perfil-vitrine-item">
+                    <span>✨ GÊNEROS FAVORITOS</span>
+                    <strong id="perfil-generos">
+                        Escolha seus favoritos
+                    </strong>
+                </div>
+
+            </div>
+
+            <p class="perfil-bio" id="perfil-bio">
+                Conte um pouquinho sobre você e suas leituras...
+            </p>
+
+        </section>
+
+        <section class="perfil-cartao perfil-edicao" id="secaoEditar" hidden>
+
+            <div class="perfil-secao-cabecalho">
+                <h2>Editar perfil</h2>
+                <p>Seu nome e @usuário aparecem nas conversas.</p>
+            </div>
+
+            <form id="formPerfil">
+
+                <div class="perfil-foto-editar">
+
+                    <img id="perfil-avatar-editar" src="assets/user.jpg" alt="Prévia da foto">
+
+                    <div>
+
+                        <label for="perfil-arquivo" class="perfil-botao perfil-botao-claro">
+                            Escolher foto dos arquivos
+                        </label>
+
+                        <input
+                            id="perfil-arquivo"
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            hidden
+                        >
+
+                        <p>JPG, PNG ou WebP, até 500 KB.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="perfil-campos">
+
+                    <div>
+
+                        <label for="perfil-nome-input">Nome</label>
+
+                        <input
+                            id="perfil-nome-input"
+                            maxlength="80"
+                            minlength="2"
+                            required
+                        >
+
+                        <small id="avisoNome">
+                            Pode ser alterado a cada 7 dias.
+                        </small>
+
+                    </div>
+
+                    <div>
+
+                        <label for="perfil-apelido">Nome de usuário *</label>
+
+                        <div class="perfil-arroba">
+
+                            <span>@</span>
+
+                            <input
+                                id="perfil-apelido"
+                                maxlength="24"
+                                minlength="3"
+                                required
+                                placeholder="seuusuario"
+                            >
+
+                        </div>
+
+                        <small id="avisoApelido">
+                            Obrigatório. Pode ser alterado a cada 30 dias.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="perfil-campos-literarios">
+
+                    <div>
+
+                        <label for="perfil-bio-input">
+                            Minha bio literária
+                        </label>
+
+                        <textarea
+                            id="perfil-bio-input"
+                            maxlength="150"
+                            rows="3"
+                            placeholder="Uma frase sobre você e seu amor pelos livros..."
+                        ></textarea>
+
+                        <small>Até 150 caracteres</small>
+
+                    </div>
+
+                    <div>
+
+                        <label for="perfil-livro-input">
+                            Meu livro favorito
+                        </label>
+
+                        <input
+                            id="perfil-livro-input"
+                            maxlength="120"
+                            placeholder="Digite o título do seu favorito"
+                        >
+
+                        <small>
+                            Você também pode marcar favoritos na estante.
+                        </small>
+
+                    </div>
+
+                    <div>
+
+                        <label for="perfil-lendo-input">
+                            Lendo atualmente
+                        </label>
+
+                        <input
+                            id="perfil-lendo-input"
+                            maxlength="120"
+                            placeholder="O que você está lendo?"
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <label for="perfil-generos-input">
+                            Gêneros favoritos
+                        </label>
+
+                        <select id="perfil-generos-input" multiple size="6">
+                            <option>Fantasia</option>
+                            <option>Romance</option>
+                            <option>Suspense e Mistério</option>
+                            <option>Terror</option>
+                            <option>Ficção Científica</option>
+                            <option>Aventura</option>
+                            <option>Drama</option>
+                            <option>Clássicos</option>
+                            <option>Distopia</option>
+                            <option>Poesia</option>
+                            <option>Contos</option>
+                            <option>Biografia</option>
+                            <option>Jovem Adulto</option>
+                            <option>Policial</option>
+                            <option>Não Ficção</option>
+                        </select>
+
+                        <small>
+                            Selecione até 3 opções (Ctrl + clique no computador).
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <p id="perfil-retorno" role="status"></p>
+
+                <div class="perfil-acoes">
+
+                    <button
+                        type="button"
+                        id="btnCancelarEdicao"
+                        class="perfil-botao perfil-botao-claro"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="perfil-botao">
+                        Salvar alterações
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="perfil-cartao perfil-estante">
+
+            <div class="perfil-secao-cabecalho">
+                <h2>Minha estante 📚</h2>
+                <p>Um cantinho para organizar suas leituras.</p>
+            </div>
+
+            <form id="buscaEstante" class="estante-busca">
+
+                <div class="estante-campo-busca">
+
+                    <img src="assets/icon-busca.svg" alt="">
+
+                    <input
+                        id="termoEstante"
+                        type="search"
+                        placeholder="Pesquisar título ou autor"
+                        aria-label="Pesquisar título ou autor"
+                        required
+                        maxlength="150"
+                    >
+
+                </div>
+
+                <button type="submit" class="perfil-botao">
+                    Buscar livros
+                </button>
+
+            </form>
+
+            <p id="avisoEstante" role="status"></p>
+
+            <div id="resultadosEstante" class="estante-resultados"></div>
+
+            <div class="estante-filtros" aria-label="Filtrar livros da estante">
+
+                <button
+                    type="button"
+                    class="estante-filtro ativo"
+                    data-filtro="todos"
+                    aria-pressed="true"
+                >
+                    Todos
+                    <span id="contador-todos">0</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="estante-filtro"
+                    data-filtro="lidos"
+                    aria-pressed="false"
+                >
+                    Lidos
+                    <span id="contador-lidos">0</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="estante-filtro"
+                    data-filtro="lendo"
+                    aria-pressed="false"
+                >
+                    Lendo
+                    <span id="contador-lendo">0</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="estante-filtro"
+                    data-filtro="quero"
+                    aria-pressed="false"
+                >
+                    Quero ler
+                    <span id="contador-quero">0</span>
+                </button>
+
+            </div>
+
+            <div id="estante-livros" class="estante-grade" aria-live="polite">
+                <p class="estante-vazia">
+                    Carregando sua estante...
+                </p>
+            </div>
+
+            <div class="estante-favoritos-secao">
+
+                <div class="estante-favoritos-cabecalho">
+
+                    <h3>Meus favoritos ♡</h3>
+
+                    <span id="contador-favoritos">
+                        0 livros
+                    </span>
+
+                </div>
+
+                <div id="estante-favoritos" class="estante-favoritos-grade">
+                    <p class="estante-vazia">
+                        Seus livros favoritos aparecerão aqui.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="perfil-cartao perfil-minhas-resenhas">
+
+            <div class="perfil-secao-cabecalho">
+                <h2>Minhas resenhas ✍️</h2>
+                <p>Suas opiniões sobre os livros terão um espaço especial aqui.</p>
+            </div>
+
+            <div id="perfil-resenhas" class="perfil-resenhas-grid" aria-live="polite">
+                Carregando resenhas...
+            </div>
+
+            <a
+                class="perfil-botao perfil-botao-claro"
+                href="resenhas.html?escrever=1"
+            >
+                + Escrever resenha
+            </a>
+
+        </section>
+
+        <section class="perfil-cartao perfil-estante">
+
+            <div class="perfil-secao-cabecalho">
+                <h2>Minhas compras 🛍️</h2>
+                <p>Acompanhe seus pedidos e seus pequenos encantos literários.</p>
+            </div>
+
+            <div id="perfil-compras" aria-live="polite"></div>
+
+            <a class="perfil-botao perfil-botao-claro" href="loja.html">
+                Visitar a loja
+            </a>
+
+        </section>
+
+        <section class="perfil-cartao perfil-gerenciar">
+
+            <h2>Gerenciar conta</h2>
+            <p>Cuide do acesso e das informações da sua conta.</p>
+
+            <div class="perfil-gerenciar-acoes">
+
+                <button
+                    id="btnSairPerfil"
+                    type="button"
+                    class="perfil-botao perfil-botao-claro"
+                >
+                    Sair da conta
+                </button>
+
+                <button
+                    id="btnExcluirConta"
+                    type="button"
+                    class="perfil-botao perfil-botao-perigo"
+                >
+                    Excluir minha conta
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="perfil.js" defer></script>
+
+    <script>
+        (() => {
+            function carregarCompras() {
+                const container = document.getElementById("perfil-compras");
+
+                let usuario;
+                let pedidos;
+
+                try {
+                    usuario = JSON.parse(
+                        localStorage.getItem("usuarioLogado") || "null"
+                    );
+
+                    pedidos = JSON.parse(
+                        localStorage.getItem("lontrinosPedidos") || "[]"
+                    );
+                } catch {
+                    pedidos = [];
+                }
+
+                pedidos = Array.isArray(pedidos) ? pedidos : [];
+
+                pedidos = pedidos.filter(pedido =>
+                    usuario?.id &&
+                    String(pedido.usuarioId) === String(usuario.id)
+                );
+
+                const formatar = valor => Number(valor || 0).toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL"
+                });
+
+                const escapar = texto => String(texto ?? "").replace(/[&<>"']/g, c => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[c]));
+
+                function valorNumerico(valor) {
+                    if (typeof valor === "number") return valor;
+
+                    let texto = String(valor || "0").replace(/[^\d,.]/g, "");
+
+                    if (texto.includes(",")) {
+                        texto = texto.replace(/\./g, "").replace(",", ".");
+                    }
+
+                    return Number(texto) || 0;
+                }
+
+                if (!pedidos.length) {
+                    container.innerHTML = `
+                        <div class="perfil-compras-vazio">
+                            <span>🛍️</span>
+                            <p>Você ainda não realizou nenhuma compra.</p>
+                            <p>Conheça os produtos exclusivos da nossa loja!</p>
+                        </div>
+                    `;
+
+                    return;
+                }
+
+                pedidos.sort((a, b) => new Date(b.data) - new Date(a.data));
+
+                container.innerHTML = pedidos.map(pedido => {
+
+                    const data = new Date(pedido.data).toLocaleDateString("pt-BR");
+
+                    const produtos = (pedido.produtos || []).map(item => {
+
+                        const quantidade = Number(item.quantidade) || 1;
+
+                        return `
+                            <div class="perfil-compra-item">
+
+                                <img src="${escapar(item.imagem || "assets/logoLontrino.png")}"
+                                     alt="${escapar(item.nome)}">
+
+                                <div class="perfil-compra-info">
+                                    <h3>${escapar(item.nome)}</h3>
+                                    <p>Quantidade: ${quantidade}</p>
+                                    <p>${formatar(valorNumerico(item.preco))} por unidade</p>
+                                </div>
+
+                                <strong class="perfil-compra-preco">
+                                    ${formatar(valorNumerico(item.preco) * quantidade)}
+                                </strong>
+
+                            </div>
+                        `;
+
+                    }).join("");
+
+                    return `
+                        <article class="perfil-pedido">
+
+                            <div class="perfil-pedido-topo">
+
+                                <div>
+                                    <span>NÚMERO DO PEDIDO</span>
+                                    <strong>${escapar(pedido.numero)}</strong>
+                                </div>
+
+                                <div>
+                                    <span>DATA DO PEDIDO</span>
+                                    <strong>${data}</strong>
+                                </div>
+
+                                <div>
+                                    <span>FORMA DE PAGAMENTO</span>
+                                    <strong>${escapar(pedido.pagamento)}</strong>
+                                </div>
+
+                                <div class="perfil-pedido-status">
+                                    ✓ Pedido registrado
+                                </div>
+
+                            </div>
+
+                            <div class="perfil-pedido-produtos">
+                                ${produtos}
+                            </div>
+
+                            <div class="perfil-pedido-rodape">
+
+                                <div>
+                                    <span>Subtotal</span>
+                                    <strong>${formatar(pedido.subtotal)}</strong>
+                                </div>
+
+                                <div>
+                                    <span>Frete</span>
+                                    <strong>
+                                        ${Number(pedido.frete) === 0
+                                            ? "Grátis"
+                                            : formatar(pedido.frete)}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Total do pedido</span>
+                                    <strong class="perfil-pedido-total">
+                                        ${formatar(pedido.total)}
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <details class="perfil-pedido-detalhes">
+                                <summary>Detalhes do pedido</summary>
+                                <p>Pedido registrado em ${data}.</p>
+                                <p>Forma de pagamento: ${escapar(pedido.pagamento)}.</p>
+                                <p>Pedido demonstrativo, sem cobrança ou envio real.</p>
+                            </details>
+
+                        </article>
+                    `;
+
+                }).join("");
+            }
+
+            document.addEventListener("DOMContentLoaded", carregarCompras);
+        })();
+    </script>
+
+</body>
+</html>

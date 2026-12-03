@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIVROS - LONTRINOS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a class="logo-area" href="index.html">
+            <img src="assets/logoLontrino.png" alt="Logo Lontrinos">
+            <span>
+                LONTRINOS
+                <small>CLUBE DO LIVRO</small>
+            </span>
+        </a>
+
+        <nav class="menu-navegacao">
+            <a href="index.html" data-page="index.html">HOME</a>
+            <a href="sobre.html" data-page="sobre.html">SOBRE NÓS</a>
+            <a href="livros.html" data-page="livros.html" class="ativo">LIVROS</a>
+            <a href="resenhas.html" data-page="resenhas.html">RESENHAS</a>
+            <a href="clube.html" data-page="clube.html">CLUBE</a>
+            <a href="chat.html" data-page="chat.html">CHAT</a>
+            <a href="loja.html" data-page="loja.html">LOJA</a>
+            <a href="planos.html" data-page="planos.html">PLANOS</a>
+            <a href="perfil.html" data-page="perfil.html">PERFIL</a>
+        </nav>
+
+        <div class="header-itens">
+            <button class="header-icon" id="btnBusca" type="button" aria-label="Pesquisar" title="Pesquisar">
+                <img src="assets/icon-busca.svg" alt="PESQUISAR">
+            </button>
+
+            <a class="header-icon" href="carrinho.html" aria-label="Carrinho" title="Carrinho">
+                <img src="assets/icon-carrinho.svg" alt="CARRINHO">
+            </a>
+
+            <a class="header-icon" href="perfil.html" aria-label="Perfil" title="Perfil">
+                <img class="perfil" src="assets/user.jpg" alt="PERFIL">
+            </a>
+        </div>
+    </header>
+
+    <main class="pagina-livros">
+
+        <section class="livros-intro">
+
+            <p>EXPLORE NOSSA ESTANTE</p>
+
+            <h1>LIVROS</h1>
+
+            <label class="busca-livros">
+                <img src="assets/icon-busca.svg" alt="">
+
+                <input
+                    id="buscaLivros"
+                    type="search"
+                    placeholder="PESQUISAR LIVROS..."
+                    aria-label="Pesquisar livros"
+                    autocomplete="off"
+                >
+            </label>
+
+        </section>
+
+        <section class="grade-livros" id="gradeLivros">
+
+            <p class="estado-carregamento">
+                Carregando livros...
+            </p>
+
+        </section>
+
+    </main>
+
+    <dialog id="modalLivro" class="modal-livro" aria-labelledby="tituloLivro">
+
+        <button
+            id="fecharLivro"
+            type="button"
+            aria-label="Fechar"
+        >
+            ×
+        </button>
+
+        <div class="detalhes-livro">
+
+            <img id="capaLivro" alt="Capa do livro">
+
+            <div class="informacoes-livro">
+
+                <h2 id="tituloLivro"></h2>
+
+                <p id="autorLivro"></p>
+
+                <p id="generoLivro"></p>
+
+                <p id="anoLivro"></p>
+
+                <h3>Sinopse</h3>
+
+                <p id="sinopseLivro"></p>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+</body>
+</html>
